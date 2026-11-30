@@ -14,6 +14,21 @@
 
 ## 安装
 
+### 方法一：交给 Claude Code 装（推荐）
+
+打开 Claude Code，把下面这段话整段发给它：
+
+```
+帮我安装这套剪辑 skill：https://github.com/zjh010906zjh2-debug/ai-jianji-skills
+1. 把仓库克隆下来，把 skills 文件夹里的 4 个 skill 拷到 ~/.claude/skills/
+2. 检查我有没有装 video-talkcraft 和 video-shotcraft 这两个 skill，没有的话告诉我去哪装
+3. 检查 ffmpeg、yt-dlp、Google Chrome 装了没有，缺的告诉我
+4. 把 config.example.json 复制成 ~/.config/ai-jianji/config.json，然后一项一项问我怎么填
+```
+
+### 方法二：自己装
+
+
 1. **装依赖的两个第三方 skill**（需要另外安装，本仓库不包含）：
    - `video-talkcraft`：转写、动效卡库、Remotion 运行环境。授权是 PolyForm Noncommercial，商用要找作者授权。
    - `video-shotcraft`：产品宣传片的镜头卡、页面录制、音效（Apache 2.0）。
