@@ -47,7 +47,7 @@
 
    | 字段 | 是什么 | 不填会怎样 |
    |---|---|---|
-   | `library_path` | 渲染电脑上的素材库文件夹 | 不用素材库 |
+   | `library_path` | 素材库文件夹 | 不用素材库 |
    | `minimax_voice_id`、`tts_script` | MiniMax 克隆音色和配音脚本 | 只有稿子时没法配音，有录像不受影响 |
    | `bgm` | 默认配乐 | 不加配乐 |
    | `ai_video_dirs` | 放 AI 生成视频的文件夹 | 不用 |
