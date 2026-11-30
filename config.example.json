@@ -1,0 +1,8 @@
+{
+  "render_host": "user@192.168.1.20",
+  "library_path": "~/剪辑素材库",
+  "minimax_voice_id": "你的 MiniMax 克隆音色 ID",
+  "tts_script": "~/path/to/generate_speech.py",
+  "bgm": "~/Music/你的配乐.mp3",
+  "ai_video_dirs": ["~/Desktop/AI视频素材"]
+}

@@ -1,0 +1,48 @@
+# AI 剪辑 Skills
+
+给 Claude Code 用的一套剪辑 skill：你把素材丢给 Claude，它判断是哪种片子，按对应的做法剪完，用 Remotion 渲染出 9:16 竖屏成片（最高 4K），再把素材存进素材库、把你的修改意见记成规则，越剪越顺手。
+
+## 三种片型
+
+| 片型 | 适合 | skill |
+|---|---|---|
+| 口播剪辑 | 本人出镜讲方法、讲工具、讲教程；也可以只给稿子，用克隆音色配音 | `koubo-jianji` |
+| 混剪 | 用现成的真实素材剪：品牌 / 游戏 / 活动宣传片，或拿一条 X 链接、一篇新闻做解读 | `hunjian-mix` |
+| 产品剪辑 | 网站、App、前端项目，录真实页面做演示和功能介绍 | `chanpin-jianji` |
+
+总入口是 `jianji-quanliucheng`：它先判断片型，再叫上对应的子 skill；粗剪 / 配音、字幕断句、找素材的工具、素材库、渲染、入库清理这些公共部分都在它里面。
+
+## 安装
+
+1. **装依赖的两个第三方 skill**（需要另外安装，本仓库不包含）：
+   - `video-talkcraft`：转写、动效卡库、Remotion 运行环境。授权是 PolyForm Noncommercial，商用要找作者授权。
+   - `video-shotcraft`：产品宣传片的镜头卡、页面录制、音效（Apache 2.0）。
+   按各自作者的说明装到 `~/.claude/skills/` 下。
+2. **装本仓库的四个 skill**：
+   ```bash
+   git clone <本仓库地址> ai-jianji-skills
+   cp -R ai-jianji-skills/skills/* ~/.claude/skills/
+   ```
+3. **填配置**：
+   ```bash
+   mkdir -p ~/.config/ai-jianji
+   cp ai-jianji-skills/config.example.json ~/.config/ai-jianji/config.json
+   ```
+   然后打开 `config.json` 填自己的：
+
+   | 字段 | 是什么 | 不填会怎样 |
+   |---|---|---|
+   | `render_host` | 渲染用的另一台电脑（`用户名@IP`，要能免密 ssh） | 没有就在本机渲染 |
+   | `library_path` | 渲染电脑上的素材库文件夹 | 不用素材库 |
+   | `minimax_voice_id`、`tts_script` | MiniMax 克隆音色和配音脚本 | 只有稿子时没法配音，有录像不受影响 |
+   | `bgm` | 默认配乐 | 不加配乐 |
+   | `ai_video_dirs` | 放 AI 生成视频的文件夹 | 不用 |
+4. **其他工具**：ffmpeg、yt-dlp、Google Chrome（截图和网页录屏用）；macOS（人物抠像用系统自带的 Vision，`swiftc` 编译一下就能用）。
+
+## 怎么用
+
+在 Claude Code 里直接说：「剪这条」「按我们的流程剪」「做个宣传片」「给这个网址做个视频」，同时把录像、稿子或链接丢进去。Claude 会先发静帧给你看，确认后再渲染，最后发一个手机能直接播的预览。你截图提意见，它改；说「定稿」就出 4K 版、入库、清理。
+
+## 渲染电脑（可选）
+
+另一台 Mac 上需要准备：Node 22（放在 `~/render/tools/node`）、Remotion 运行环境（把 `video-talkcraft/runtime/node_modules` 同步到 `~/render/runtime/node_modules`）。之后 `render_remote.sh` 会自动同步工程、后台渲染、拉回成片。
