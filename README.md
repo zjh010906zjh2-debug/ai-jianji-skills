@@ -47,7 +47,6 @@
 
    | 字段 | 是什么 | 不填会怎样 |
    |---|---|---|
-   | `render_host` | 渲染用的另一台电脑（`用户名@IP`，要能免密 ssh） | 没有就在本机渲染 |
    | `library_path` | 渲染电脑上的素材库文件夹 | 不用素材库 |
    | `minimax_voice_id`、`tts_script` | MiniMax 克隆音色和配音脚本 | 只有稿子时没法配音，有录像不受影响 |
    | `bgm` | 默认配乐 | 不加配乐 |
@@ -58,6 +57,3 @@
 
 在 Claude Code 里直接说：「剪这条」「按我们的流程剪」「做个宣传片」「给这个网址做个视频」，同时把录像、稿子或链接丢进去。Claude 会先发静帧给你看，确认后再渲染，最后发一个手机能直接播的预览。你截图提意见，它改；说「定稿」就出 4K 版、入库、清理。
 
-## 渲染电脑（可选）
-
-另一台 Mac 上需要准备：Node 22（放在 `~/render/tools/node`）、Remotion 运行环境（把 `video-talkcraft/runtime/node_modules` 同步到 `~/render/runtime/node_modules`）。之后 `render_remote.sh` 会自动同步工程、后台渲染、拉回成片。
